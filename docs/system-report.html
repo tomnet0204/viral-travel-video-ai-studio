@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viral Travel Video AI Studio — システムレポート</title>
+<style>
+  :root {
+    --bg: #0f1420;
+    --panel: #1a2130;
+    --panel-2: #212a3d;
+    --text: #e6ebf4;
+    --muted: #93a0b8;
+    --accent: #4f8ef7;
+    --accent-2: #35c99a;
+    --warn: #f2b84b;
+    --danger: #ef6a6a;
+    --border: #2d3850;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 24px 80px; }
+  header {
+    background: linear-gradient(135deg, #16203a 0%, #0f1420 70%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 0 36px;
+    margin-bottom: 40px;
+  }
+  header .container { padding-bottom: 0; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
+  .badges { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px; padding: 3px 12px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+  }
+  .badge.green { color: var(--accent-2); border-color: var(--accent-2); }
+  .badge.blue { color: var(--accent); border-color: var(--accent); }
+  h2 {
+    font-size: 20px; margin: 48px 0 16px; padding-left: 12px;
+    border-left: 4px solid var(--accent);
+  }
+  h3 { font-size: 16px; margin: 28px 0 10px; color: var(--accent); }
+  p { margin: 10px 0; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px 24px; margin: 16px 0;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px;
+    background: var(--panel); border-radius: 8px; overflow: hidden;
+  }
+  th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--panel-2); font-weight: 600; color: var(--accent); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    background: #101725; border: 1px solid var(--border); border-radius: 4px;
+    padding: 1px 6px; font-size: 13px; font-family: "Consolas", "SFMono-Regular", monospace;
+    color: #9fd0ff;
+  }
+  pre {
+    background: #101725; border: 1px solid var(--border); border-radius: 8px;
+    padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.6;
+  }
+  pre code { background: none; border: none; padding: 0; }
+  .pipeline { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+  .pipeline li {
+    counter-increment: step; position: relative;
+    padding: 12px 16px 12px 56px; margin: 8px 0;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .pipeline li::before {
+    content: counter(step);
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pipeline li strong { color: var(--accent-2); }
+  .pipeline li small { color: var(--muted); display: block; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  .kv { margin: 0; }
+  .kv dt { font-weight: 600; color: var(--accent-2); margin-top: 10px; }
+  .kv dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .note {
+    border-left: 4px solid var(--warn); background: rgba(242,184,75,.08);
+    padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 14px;
+  }
+  .note.danger { border-color: var(--danger); background: rgba(239,106,106,.08); }
+  .score { font-size: 22px; font-weight: 700; color: var(--accent-2); }
+  footer { color: var(--muted); font-size: 12px; margin-top: 64px; border-top: 1px solid var(--border); padding-top: 16px; }
+  a { color: var(--accent); }
+  .toc { columns: 2; font-size: 14px; }
+  .toc a { text-decoration: none; }
+  @media (max-width: 720px) { .toc { columns: 1; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>🎬 Viral Travel Video AI Studio</h1>
+    <p class="subtitle">旅行素材から 9:16 縦型バイラル動画を全自動生成するPythonツール — 仕組み・構成・使い方レポート</p>
+    <div class="badges">
+      <span class="badge blue">Python 3.12</span>
+      <span class="badge">FFmpeg</span>
+      <span class="badge">Claude API（任意）</span>
+      <span class="badge green">E2E検証済み 86.1点</span>
+      <span class="badge">レポート作成日: 2026-07-06</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<nav class="card">
+  <strong>目次</strong>
+  <div class="toc">
+    <div><a href="#overview">1. 概要</a></div>
+    <div><a href="#pipeline">2. パイプラインの仕組み</a></div>
+    <div><a href="#evaluators">3. 10専門評価AIと合議</a></div>
+    <div><a href="#improve">4. 自動改善ループ</a></div>
+    <div><a href="#learning">5. 自己成長の仕組み</a></div>
+    <div><a href="#structure">6. ディレクトリ構成</a></div>
+    <div><a href="#usage">7. 使い方</a></div>
+    <div><a href="#config">8. 設定</a></div>
+    <div><a href="#env">9. 実行環境の注意（WSL）</a></div>
+    <div><a href="#history">10. 検証結果・既知の制約</a></div>
+  </div>
+</nav>
+
+<h2 id="overview">1. 概要</h2>
+<div class="card">
+  <p>旅行の撮影素材（動画・写真）と任意のBGMを入力すると、TikTok / Instagram Reels / YouTube Shorts 向けの <strong>9:16縦型ショート動画</strong>を1コマンドで生成する。</p>
+  <p>単なる自動編集ではなく、<strong>「生成 → 10人の専門評価AIによる採点 → 弱点への改善適用 → 再レンダリング」のループ</strong>を目標スコア到達まで回し、最高スコア版をエクスポートする。さらに実行のたびに学習結果を <code>agent/</code> と <code>knowledge/</code> に蓄積し、次回以降の生成品質を自己改善する。</p>
+  <p>Anthropic APIキーは<strong>任意</strong>。未設定でもシーン特徴量ベースの決定論的ヒューリスティックで完全動作する（AI有効時は分類・Hook生成・採点の精度が上がる）。</p>
+  <p>GitHub: <a href="https://github.com/tomnet0204/viral-travel-video-ai-studio">tomnet0204/viral-travel-video-ai-studio</a></p>
+</div>
+
+<h2 id="pipeline">2. パイプラインの仕組み</h2>
+<p><code>src/main.py</code> が全体を統括する。処理は大きく6段階。</p>
+<ol class="pipeline">
+  <li><strong>意図ヒアリング</strong> — <code>intent_interviewer</code><br>
+    <small>対話モードでは10個の質問（テーマ・尺・プラットフォーム・雰囲気・言語など）、非対話モードではCLI引数から意図を確定する。</small></li>
+  <li><strong>素材解析・シーン選定</strong> — <code>scene_detector / video_analyzer / scene_classifier / scene_selector / image_converter</code><br>
+    <small>ヒストグラム差分でシーン分割（閾値0.55、0.8〜6.0秒）、画質・ブレ・顔の解析、カテゴリ分類（海・夜景・食事など）、スコアリングして使用候補バンクを作る。写真は Ken Burns エフェクト付きの2.5秒クリップに変換して混在可能。</small></li>
+  <li><strong>編集計画の構築</strong> — <code>story_builder / hook_generator / music_selector / beat_sync / caption_generator / color_engine</code><br>
+    <small>ストーリー構成（起承転結）、冒頭Hookテキスト生成、BGM選定（Jamendo API連携可）、カットのビート同期、字幕生成、スタイル別カラーグレーディングを決める。</small></li>
+  <li><strong>レンダリング</strong> — <code>auto_editor / crop_engine / subtitle_renderer / ffmpeg_utils</code><br>
+    <small>編集計画をFFmpegで実際の 1080×1920 / 30fps 動画に書き出す。</small></li>
+  <li><strong>評価 → 改善ループ</strong> — <code>evaluator_agents / consensus_engine / improvement_engine</code><br>
+    <small>10専門AIが採点 → 加重平均で総合点 → 目標未達なら改善アクションを編集計画に適用して再レンダリング。最大ループ数（デフォルト5）または改善が尽きるまで繰り返す。</small></li>
+  <li><strong>エクスポート・自己成長</strong> — <code>export_manager / post_text_generator / report_generator / skill_updater</code><br>
+    <small>最高スコア版をプラットフォーム別に書き出し、投稿文・ハッシュタグ・スコアレポートを生成。有効だった改善パターンを <code>agent/</code> と <code>knowledge/</code> に追記する。</small></li>
+</ol>
+
+<h2 id="evaluators">3. 10専門評価AIと合議</h2>
+<div class="card">
+  <p>AI有効時は<strong>1回のAPI呼び出しで10専門家分の採点</strong>を取得（使用カットのキーフレーム画像も渡す）。AI無効時は編集メタデータとシーン特徴量から決定論的に採点する。各専門家は担当分野の改善アクションを提案する。</p>
+</div>
+<table>
+  <tr><th>専門家</th><th>審査観点</th><th>提案する改善アクション</th></tr>
+  <tr><td>hook</td><td>冒頭の掴み</td><td><code>strengthen_hook</code></td></tr>
+  <tr><td>retention</td><td>視聴維持率</td><td><code>shorten_cuts</code> / <code>remove_duplicates</code></td></tr>
+  <tr><td>visual</td><td>映像品質</td><td><code>remove_weak_scenes</code> / <code>boost_color</code></td></tr>
+  <tr><td>travel</td><td>旅行コンテンツ性</td><td><code>reorder_scenery_first</code></td></tr>
+  <tr><td>story</td><td>物語構成</td><td><code>rebuild_story</code></td></tr>
+  <tr><td>platform</td><td>プラットフォーム適合</td><td><code>platform_fit</code></td></tr>
+  <tr><td>subtitle</td><td>字幕の読みやすさ</td><td><code>simplify_subtitles</code></td></tr>
+  <tr><td>sound</td><td>音・ビート同期</td><td><code>tighten_beat_sync</code> / <code>change_music</code></td></tr>
+  <tr><td>marketing</td><td>保存・拡散喚起</td><td><code>add_cta</code></td></tr>
+  <tr><td>human</td><td>人間的な違和感</td><td><code>rebuild_story</code></td></tr>
+</table>
+<div class="card">
+  <p><strong>合議（consensus_engine）</strong>: <code>agent/scoring_rules.json</code> の重みで加重平均して総合点を算出し、グレードを付与する。</p>
+  <p>グレード: <strong>Masterpiece Candidate</strong> ＞ <strong>Viral Candidate</strong> ＞ <strong>Excellent</strong> ＞ Needs Improvement。改善アクションは「重みが大きい専門家 × 目標との差が大きい観点」を優先して選ばれる。</p>
+</div>
+
+<h2 id="improve">4. 自動改善ループ</h2>
+<div class="card">
+  <p><code>improvement_engine.Improver</code> が全13種のアクション（上表参照、他に <code>remove_weak_scenes</code> 等）を編集計画（plan）に適用する。ループ制御のポイント:</p>
+  <dl class="kv">
+    <dt>ベスト版の保持</dt>
+    <dd>各ループの採点結果がベストを更新したら plan を deepcopy で保存。最終的に「途中で一番良かった版」をエクスポートするため、改善が裏目に出ても劣化版が出力されることはない。</dd>
+    <dt>無効アクションの学習</dt>
+    <dd>適用しても変化がなかった（<code>changed=false</code>）アクションは <code>tried</code> セットに入れ、以降のループで再提案しない。</dd>
+    <dt>終了条件</dt>
+    <dd>①目標スコア到達（デフォルト95点）、②最大ループ数到達（デフォルト5）、③適用可能な改善が尽きた、のいずれか。</dd>
+  </dl>
+</div>
+<div class="note">
+  <strong>2026-07-06の根本バグ修正:</strong> <code>fit_to_duration</code> の再スケーリングが <code>shorten_cuts</code> 等の効果を打ち消していた問題（rescale引数を追加）、<code>tried_actions</code> のキー不一致、BGMなし時の <code>tighten_beat_sync</code> 無駄打ち、WSLマウント上で utime 不可のため <code>export_manager</code> を copy2→copyfile に変更。修正前はループで悪化（66.9→71.5）していたが、修正後は 74.8→<strong>86.1点</strong>に改善するようになった。
+</div>
+
+<h2 id="learning">5. 自己成長の仕組み</h2>
+<p>実行のたびに <code>skill_updater</code> が2つのディレクトリを更新し、次回の生成に反映される。</p>
+<div class="grid2">
+  <div class="card">
+    <h3 style="margin-top:0">agent/ — 構造化された学習データ (JSON)</h3>
+    <dl class="kv">
+      <dt>hook_patterns.json</dt><dd>高スコアだったHook文のパターン</dd>
+      <dt>edit_patterns.json</dt><dd>効果があった編集アクションの記録</dd>
+      <dt>scoring_rules.json</dt><dd>専門家の重み・グレード閾値</dd>
+      <dt>platform_rules.json</dt><dd>プラットフォーム別の理想カット秒数など</dd>
+      <dt>evaluator_profiles.json / memory.json</dt><dd>評価者プロファイル・実行履歴</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">knowledge/ — 編集ノウハウ知識ベース (Markdown)</h3>
+    <dl class="kv">
+      <dt>hook / retention / editing / caption</dt><dd>掴み・視聴維持・カット割り・字幕の定石</dd>
+      <dt>music / platform / travel</dt><dd>BGM選定・プラットフォーム別最適化・旅行動画の定石</dd>
+      <dt>failure_patterns.md</dt><dd>失敗パターン集（同じ失敗を繰り返さないため）</dd>
+    </dl>
+  </div>
+</div>
+
+<h2 id="structure">6. ディレクトリ構成</h2>
+<pre><code>viral-travel-video-ai-studio/
+├── src/                  # 全28モジュール（main.py が統括）
+│   ├── main.py           # パイプライン本体・改善ループ制御
+│   ├── ai_client.py      # Claude API クライアント（未設定なら自動フォールバック）
+│   ├── scene_*.py        # シーン検出・分類・選定
+│   ├── evaluator_agents.py / consensus_engine.py / improvement_engine.py
+│   ├── auto_editor.py / ffmpeg_utils.py / subtitle_renderer.py など
+│   └── skill_updater.py  # 自己成長データの更新
+├── agent/                # 学習データ (JSON) — 実行ごとに自動更新
+├── knowledge/            # 編集ノウハウ知識ベース (Markdown)
+├── input_videos/         # 入力: 旅行動画 (.mp4/.mov)・写真も可
+├── input_images/         # 入力: 写真 (.jpg/.png) → Ken Burnsクリップ化
+├── input_music/          # 入力: BGM候補（任意・無ければ無音）
+├── output/
+│   ├── final/            # final_video.mp4 + プラットフォーム別バリアント
+│   ├── reports/          # スコアレポート・編集判断・投稿文・ハッシュタグ
+│   └── thumbnails/       # サムネイル
+├── logs/                 # evaluation_log.json / improvement_log.md 等
+├── tests/test_improvement_loop.py   # 回帰テスト（ffmpeg・素材不要）
+├── .claude/skills/       # /viral-video・/viral-review スキル定義
+├── config.yaml           # 解像度・fps・シーン検出閾値・デフォルト値
+└── .env                  # APIキー・モデル・FFmpegパスの上書き</code></pre>
+
+<h2 id="usage">7. 使い方</h2>
+
+<h3>セットアップ</h3>
+<pre><code>pip install -r requirements.txt
+cp .env.example .env   # 必要に応じて ANTHROPIC_API_KEY・FFmpegパスを設定</code></pre>
+
+<h3>基本の実行</h3>
+<pre><code># 1. input_videos/ に旅行動画、input_music/ にBGM（任意）を入れる
+
+# 2a. 対話モード（10個の質問に答える）
+python src/main.py
+
+# 2b. 非対話モード
+python src/main.py --theme "沖縄の家族旅行" --duration 30 \
+    --platforms tiktok instagram_reels --style "cinematic emotional" \
+    --language ja --max_loops 5 --target_score 95</code></pre>
+
+<h3>出力物</h3>
+<table>
+  <tr><th>パス</th><th>内容</th></tr>
+  <tr><td><code>output/final/final_video.mp4</code></td><td>最高スコア版（プラットフォーム別バリアントも生成）</td></tr>
+  <tr><td><code>output/reports/</code></td><td>スコアレポート・編集判断レポート・投稿文・ハッシュタグ</td></tr>
+  <tr><td><code>output/thumbnails/</code></td><td>サムネイル</td></tr>
+  <tr><td><code>logs/</code></td><td>評価AI別の素点・改善アクションの適用履歴</td></tr>
+</table>
+
+<h3>Claude Code スキル（このリポジトリを開いたとき）</h3>
+<table>
+  <tr><th>コマンド</th><th>動作</th></tr>
+  <tr><td><code>/viral-video</code></td><td>素材チェック → テーマ・尺・雰囲気の質問 → 生成パイプラインをバックグラウンド実行 → 結果報告まで一括で行う</td></tr>
+  <tr><td><code>/viral-review</code></td><td>直近の評価ログ（score_report・evaluation_log・improvement_log）を分析して弱点を報告し、意図を調整した再改善を実行する</td></tr>
+</table>
+
+<h3>回帰テスト</h3>
+<pre><code># FFmpeg・素材なしで改善ループのロジックを検証できる
+python tests/test_improvement_loop.py</code></pre>
+
+<h2 id="config">8. 設定（config.yaml の要点）</h2>
+<table>
+  <tr><th>セクション</th><th>主な項目</th></tr>
+  <tr><td>ai</td><td>model: <code>claude-fable-5</code> / fallback: <code>claude-sonnet-5</code>。APIキー未設定ならヒューリスティックに自動フォールバック</td></tr>
+  <tr><td>video</td><td>1080×1920 / 30fps / CRF 20 / preset veryfast</td></tr>
+  <tr><td>scene</td><td>サンプリング3fps・ヒストグラム閾値0.55・シーン長0.8〜6.0秒</td></tr>
+  <tr><td>image</td><td>写真1枚=2.5秒クリップ・Ken Burnsエフェクト有効</td></tr>
+  <tr><td>music_api</td><td>Jamendo API連携（<code>JAMENDO_CLIENT_ID</code>）でBGM自動取得・キャッシュ</td></tr>
+  <tr><td>subtitle</td><td>Meiryoフォント / Hook 110px・本文72px・CTA 84px</td></tr>
+  <tr><td>defaults</td><td>尺30秒・3プラットフォーム・日本語・最大5ループ・目標95点</td></tr>
+</table>
+
+<h2 id="env">9. 実行環境の注意（WSL）</h2>
+<div class="note">
+  <p style="margin:0"><code>.env</code> の <code>VTV_FFMPEG</code> / <code>VTV_FFPROBE</code> は<strong>Windows側パス</strong>が入っている。WSL側で実行する場合は環境変数で上書きする（環境変数が .env より優先される）:</p>
+</div>
+<pre><code>VTV_FFMPEG=/home/dev/.local/lib/python3.11/site-packages/static_ffmpeg/bin/linux/ffmpeg \
+VTV_FFPROBE=/home/dev/.local/lib/python3.11/site-packages/static_ffmpeg/bin/linux/ffprobe \
+python src/main.py --theme "..." ...</code></pre>
+
+<h2 id="history">10. 検証結果・既知の制約</h2>
+<div class="card">
+  <h3 style="margin-top:0">E2E検証結果（2026-07-06 バグ修正後）</h3>
+  <p>総合スコア: 74.8 → <span class="score">86.1点</span>（修正前は 66.9→71.5 と改善ループで悪化していた）<br>
+  Retention（視聴維持）: 34.1 → <strong>78.3</strong></p>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">既知の制約</h3>
+  <ul>
+    <li>OpenCV 5.x では顔検出（CascadeClassifier）が使えないため自動的に無効化される（face_ratio=0 として動作継続。顔優先度の指定は効かない）</li>
+    <li>ビート同期は <code>input_music/</code> にBGMがある場合のみ動作する</li>
+    <li>素材が少なく目標尺に届かない場合、同一シーンを別区間で最大3回まで再利用して尺を埋める</li>
+    <li>GitHubリモートは <a href="https://github.com/tomnet0204/viral-travel-video-ai-studio">作成・push済み</a>。<code>input_videos/</code> のテスト素材は gitignore 済み</li>
+  </ul>
+</div>
+
+<footer>
+  Viral Travel Video AI Studio システムレポート — 2026-07-06 生成 / ソース: <code>/workspace/viral-travel-video-ai-studio</code>（README・config.yaml・src/ 実コードに基づく）
+</footer>
+
+</div>
+</body>
+</html>
