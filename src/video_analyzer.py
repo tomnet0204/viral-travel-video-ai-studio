@@ -1,4 +1,4 @@
-"""input_videos の全動画を読み込み、シーン分割と品質特徴量 (明るさ/ブレ/ピンボケ) を算出する。"""
+"""input_videos と input_images の素材を読み込み、シーン分割と品質特徴量を算出する。"""
 from __future__ import annotations
 
 import logging
@@ -7,6 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from image_converter import convert_images_to_clips
 from models import Scene, SceneMetrics
 from scene_detector import detect_scenes
 from utils import clamp, save_json
@@ -73,14 +74,28 @@ def _analyze_range(cap, start: float, end: float, n_frames: int):
     return metrics, mid, face_ratio
 
 
-def analyze_inputs(cfg) -> list:
+def analyze_inputs(cfg, ff=None) -> list:
     sc = cfg["scene"]
-    files = sorted(p for p in cfg.input_videos.iterdir()
-                   if p.suffix.lower() in VIDEO_EXTS)
+
+    # input_images/ の静止画を動画クリップに変換してから処理対象に加える
+    image_clips: list[Path] = []
+    if ff is not None and hasattr(cfg, "input_images"):
+        try:
+            result = convert_images_to_clips(cfg, ff)
+            image_clips = [p for p in (result or []) if isinstance(p, Path) and p.exists()]
+        except Exception as e:
+            log.warning("画像変換でエラーが発生しました: %s — 画像はスキップします", e)
+
+    video_files = sorted(p for p in cfg.input_videos.iterdir()
+                         if p.suffix.lower() in VIDEO_EXTS)
+    files = video_files + image_clips
+
     if not files:
+        images_dir = getattr(cfg, "input_images", cfg.input_videos.parent / "input_images")
         raise SystemExit(
-            f"input_videos に動画がありません: {cfg.input_videos}\n"
-            "旅行動画 (.mp4/.mov 等) を入れてから再実行してください。")
+            f"素材がありません: {cfg.input_videos} / {images_dir}\n"
+            "旅行動画 (.mp4/.mov 等) または画像 (.jpg/.png 等) を入れてから再実行してください。"
+        )
 
     kf_dir = cfg.thumbnails / "scenes"
     kf_dir.mkdir(parents=True, exist_ok=True)

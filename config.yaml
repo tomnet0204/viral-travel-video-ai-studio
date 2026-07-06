@@ -28,6 +28,13 @@ audio:
   sample_rate: 22050
   music_gain_db: -2.0
 
+image:
+  clip_duration: 2.5    # 1枚あたりの動画尺（秒）
+  ken_burns: true       # ゆっくりズームイン（Ken Burnsエフェクト）
+  width: 1080
+  height: 1920
+  fps: 30
+
 music_api:
   # Jamendo API (https://devportal.jamendo.com/ で無料取得)
   # JAMENDO_CLIENT_ID 環境変数でも上書き可能

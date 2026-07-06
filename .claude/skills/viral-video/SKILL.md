@@ -9,13 +9,13 @@ description: 旅行動画素材からSNS向け縦型バイラル動画を完全�
 
 ## Step 1: 素材チェック
 
-まず `input_videos/` に動画があるか確認する。
+`input_videos/`（動画）と `input_images/`（写真）の両方を確認する。
 
 ```bash
-ls /workspace/viral-travel-video-ai-studio/input_videos/
+ls /workspace/viral-travel-video-ai-studio/input_videos/ /workspace/viral-travel-video-ai-studio/input_images/ 2>/dev/null
 ```
 
-動画ファイル（.mp4/.mov）が1本もなければ、ユーザーに「`input_videos/` に旅行動画を入れてから `/viral-video` を実行してください」と伝えてスキルを終了する。
+動画も画像も1ファイルもなければ「`input_videos/` に動画、または `input_images/` に写真（.jpg/.png）を入れてから実行してください」と伝えてスキルを終了する。動画と写真の混在も可能。
 
 ## Step 2: ユーザーに質問する
 

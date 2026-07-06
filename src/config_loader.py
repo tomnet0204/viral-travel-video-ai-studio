@@ -18,6 +18,7 @@ class Config:
 
         self.root = ROOT
         self.input_videos = ROOT / "input_videos"
+        self.input_images = ROOT / "input_images"
         self.input_music = ROOT / "input_music"
         self.output = ROOT / "output"
         self.drafts = ROOT / "output" / "drafts"
@@ -30,8 +31,8 @@ class Config:
         self.fonts = ROOT / "assets" / "fonts"
         self.sfx = ROOT / "assets" / "sfx"
 
-        for p in (self.input_videos, self.input_music, self.drafts, self.final,
-                  self.reports, self.thumbnails, self.logs, self.fonts, self.sfx):
+        for p in (self.input_videos, self.input_images, self.input_music, self.drafts,
+                  self.final, self.reports, self.thumbnails, self.logs, self.fonts, self.sfx):
             p.mkdir(parents=True, exist_ok=True)
 
         self.ffmpeg = os.getenv("VTV_FFMPEG") or self.raw.get("ffmpeg", "ffmpeg")

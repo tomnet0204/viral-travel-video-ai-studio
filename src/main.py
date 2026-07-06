@@ -71,8 +71,8 @@ def main() -> int:
         # 1. 意図ヒアリング
         intent = collect_intent(args, cfg)
 
-        # 2-10. 解析・分類・選定
-        scenes = analyze_inputs(cfg)
+        # 2-10. 解析・分類・選定（ff を渡すことで input_images/ の画像も処理対象になる）
+        scenes = analyze_inputs(cfg, ff)
         classify_scenes(scenes, ai, cfg)
         bank = score_and_select(scenes, intent, cfg)
         scenes_by_id = {s.scene_id: s for s in bank}
