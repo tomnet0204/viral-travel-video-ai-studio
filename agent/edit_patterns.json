@@ -1,0 +1,33 @@
+{
+  "duration_templates": {
+    "short": {
+      "max_duration": 17,
+      "roles": ["hook", "peak", "peak", "cta"],
+      "role_weights": [0.14, 0.36, 0.32, 0.18]
+    },
+    "mid": {
+      "max_duration": 40,
+      "roles": ["hook", "scenery", "experience", "food_or_hotel", "emotional", "cta"],
+      "role_weights": [0.09, 0.21, 0.20, 0.19, 0.18, 0.13]
+    },
+    "long": {
+      "max_duration": 999,
+      "roles": ["hook", "intro", "scenery", "experience", "food", "hotel", "emotional", "cta"],
+      "role_weights": [0.07, 0.10, 0.16, 0.16, 0.14, 0.13, 0.14, 0.10]
+    }
+  },
+  "role_category_preference": {
+    "hook": ["sea", "scenery", "mountain", "night", "nature"],
+    "peak": ["sea", "scenery", "mountain", "food", "night"],
+    "intro": ["transport", "street", "city", "people"],
+    "scenery": ["sea", "mountain", "scenery", "nature", "sky"],
+    "experience": ["people", "street", "city", "nature"],
+    "food": ["food"],
+    "hotel": ["hotel", "night"],
+    "food_or_hotel": ["food", "hotel", "night"],
+    "emotional": ["sea", "night", "scenery", "sky", "people"],
+    "cta": ["scenery", "sea", "night", "people"]
+  },
+  "min_cut_sec": 0.9,
+  "max_cut_sec": 4.5
+}

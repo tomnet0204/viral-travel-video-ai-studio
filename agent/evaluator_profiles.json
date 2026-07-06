@@ -1,0 +1,42 @@
+{
+  "hook": {
+    "multiplier": 1.0,
+    "history": []
+  },
+  "retention": {
+    "multiplier": 1.0,
+    "history": []
+  },
+  "visual": {
+    "multiplier": 1.0,
+    "history": []
+  },
+  "travel": {
+    "multiplier": 1.0,
+    "history": []
+  },
+  "story": {
+    "multiplier": 1.0,
+    "history": []
+  },
+  "platform": {
+    "multiplier": 1.0,
+    "history": []
+  },
+  "subtitle": {
+    "multiplier": 1.0,
+    "history": []
+  },
+  "sound": {
+    "multiplier": 1.0,
+    "history": []
+  },
+  "marketing": {
+    "multiplier": 1.0,
+    "history": []
+  },
+  "human": {
+    "multiplier": 1.0,
+    "history": []
+  }
+}

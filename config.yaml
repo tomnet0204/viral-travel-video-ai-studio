@@ -1,0 +1,45 @@
+project_name: viral-travel-video-ai-studio
+
+# FFmpeg / ffprobe の実行ファイル。PATHに無い場合はフルパスを指定する
+ffmpeg: ffmpeg
+ffprobe: ffprobe
+
+ai:
+  # ANTHROPIC_API_KEY があればAI評価・分類を使用。無ければローカルヒューリスティックに自動フォールバック
+  model: claude-fable-5
+  fallback_model: claude-sonnet-5
+  max_tokens: 3000
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 20
+  preset: veryfast
+
+scene:
+  sample_fps: 3.0
+  hist_threshold: 0.55
+  min_scene_sec: 0.8
+  max_scene_sec: 6.0
+  frames_per_scene: 5
+
+audio:
+  sample_rate: 22050
+  music_gain_db: -2.0
+
+subtitle:
+  font_name: Meiryo
+  hook_size: 110
+  body_size: 72
+  cta_size: 84
+
+defaults:
+  duration: 30
+  platforms: [tiktok, instagram_reels, youtube_shorts]
+  language: ja
+  style: [cinematic, emotional]
+  music_mood: emotional chill
+  face_priority: low
+  max_loops: 5
+  target_score: 95

@@ -1,0 +1,32 @@
+{
+  "tiktok": {
+    "label": "TikTok",
+    "ideal_cut_sec": 1.6,
+    "max_duration": 180,
+    "fps": 30,
+    "crf": 21,
+    "caption_margin_v": 300,
+    "hashtags": ["#tiktok旅行", "#旅行", "#絶景", "#travel", "#fyp"],
+    "notes": "冒頭0.5秒で掴む。テンポ最優先。下部300pxはUIと被るため字幕を置かない"
+  },
+  "instagram_reels": {
+    "label": "Instagram Reels",
+    "ideal_cut_sec": 2.0,
+    "max_duration": 90,
+    "fps": 30,
+    "crf": 20,
+    "caption_margin_v": 340,
+    "hashtags": ["#旅行好きな人と繋がりたい", "#国内旅行", "#絶景スポット", "#travelgram", "#reels"],
+    "notes": "保存訴求が最重要。世界観・色味の統一感が効く"
+  },
+  "youtube_shorts": {
+    "label": "YouTube Shorts",
+    "ideal_cut_sec": 2.2,
+    "max_duration": 60,
+    "fps": 30,
+    "crf": 19,
+    "caption_margin_v": 280,
+    "hashtags": ["#shorts", "#旅行vlog", "#日本旅行", "#travel"],
+    "notes": "ややストーリー性が効く。タイトルがフックの一部になる"
+  }
+}

@@ -1,0 +1,14 @@
+# 秘密情報
+.env
+
+# 入力素材・生成物 (サイズが大きくGit管理しない)
+input_videos/
+input_music/
+output/
+logs/
+assets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

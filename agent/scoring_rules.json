@@ -1,0 +1,21 @@
+{
+  "weights": {
+    "hook": 25,
+    "retention": 20,
+    "visual": 15,
+    "travel": 10,
+    "story": 10,
+    "platform": 8,
+    "subtitle": 5,
+    "sound": 4,
+    "marketing": 2,
+    "human": 1
+  },
+  "grades": {
+    "excellent": 90,
+    "viral_candidate": 95,
+    "masterpiece_candidate": 98
+  },
+  "improvement_threshold": 80,
+  "max_actions_per_loop": 4
+}
