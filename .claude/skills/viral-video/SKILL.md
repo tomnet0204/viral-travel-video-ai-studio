@@ -1,76 +1,75 @@
 ---
 name: viral-video
-description: input_videos の旅行素材からSNS向け縦型バイラル動画を完全自動生成する（意図ヒアリング→生成→評価→自動改善→final出力）
+description: 旅行動画素材からSNS向け縦型バイラル動画を完全自動生成する。質問→コマンド実行→結果報告まで全部やる。
 ---
 
 # viral-video — バイラル旅行動画の自動生成
 
-`src/main.py` のフルパイプライン（解析→シーン選定→Hook→BGM→字幕→レンダリング→10評価AI採点→自動改善ループ→final出力）を実行するスキル。
+このスキルが呼ばれたら、以下の手順を**そのまま全部実行する**。途中でユーザーに「やりましょうか？」と確認しない。
 
-## 手順
+## Step 1: 素材チェック
 
-### 1. 前提チェック
+まず `input_videos/` に動画があるか確認する。
 
 ```bash
-ls input_videos/*.mp4 input_videos/*.mov 2>/dev/null
+ls /workspace/viral-travel-video-ai-studio/input_videos/
 ```
 
-- 素材が1本もなければ、ユーザーに `input_videos/` へ動画を入れるよう案内して終了する。
-- `input_music/` は空でもよい（BGMなしで生成される）。
+動画ファイル（.mp4/.mov）が1本もなければ、ユーザーに「`input_videos/` に旅行動画を入れてから `/viral-video` を実行してください」と伝えてスキルを終了する。
 
-### 2. ユーザー意図の確認
+## Step 2: ユーザーに質問する
 
-引数やこれまでの会話から以下が読み取れない場合のみ、AskUserQuestion でまとめて質問する（全項目を聞く必要はない。不明分はデフォルトでよい）:
+AskUserQuestion で以下を一度にまとめて聞く（全項目必須）:
 
-| 項目 | CLIフラグ | デフォルト |
-|------|----------|-----------|
-| テーマ（例: 沖縄の家族旅行） | `--theme` | 素材から自動推定 |
-| 目的（バズ/保存/紹介/思い出） | `--purpose` | バズらせたい |
-| 尺（秒） | `--duration` | 30 |
-| 投稿先 | `--platforms tiktok instagram_reels youtube_shorts` | 全部 |
-| 雰囲気 | `--style` | cinematic emotional |
-| テロップ言語 | `--language` | ja |
-| 顔出し | `--face_priority high/medium/low` | low |
-| BGM雰囲気 | `--music_mood` | emotional chill |
-| 必須/禁止ワード | `--must_include` / `--avoid`（カンマ区切り） | なし |
-| 改善ループ上限 / 目標点 | `--max_loops` / `--target_score` | 5 / 95 |
+- **旅行のテーマ**: 例「沖縄の家族旅行」「京都の一人旅」「北海道グルメ旅」
+- **動画の尺（秒）**: 15 / 30 / 60 から選択
+- **雰囲気**: cinematic / emotional / fun / luxury / family から選択
 
-### 3. 実行（必ず非対話モード）
+## Step 3: コマンドを組み立てて実行する
 
-対話プロンプトは Bash ツールでは扱えないため、**必ず `--no_interview` を付けて全項目をフラグで渡す**。
-
-WSL/Linux ではffmpegパスの環境変数指定が必須（`.env` はWindows側パスのため）:
+Step 2 の回答をそれぞれ `--theme` / `--duration` / `--style` に当てはめて、以下のコマンドを `run_in_background: true` で実行する。
 
 ```bash
 cd /workspace/viral-travel-video-ai-studio && \
 VTV_FFMPEG=/home/dev/.local/lib/python3.11/site-packages/static_ffmpeg/bin/linux/ffmpeg \
 VTV_FFPROBE=/home/dev/.local/lib/python3.11/site-packages/static_ffmpeg/bin/linux/ffprobe \
-python src/main.py --no_interview \
-  --theme "沖縄の家族旅行" --duration 30 \
+python3 src/main.py --no_interview \
+  --theme "{{THEME}}" \
+  --duration {{DURATION}} \
+  --style "{{STYLE}}" \
   --platforms tiktok instagram_reels youtube_shorts \
-  --style "cinematic emotional" --language ja \
-  --max_loops 5 --target_score 95
+  --language ja \
+  --max_loops 5 \
+  --target_score 95
 ```
 
-- 素材本数×ループ数によっては数分かかる。`run_in_background: true` で実行し、完了を待つ。
-- `ANTHROPIC_API_KEY` がない場合はローカルヒューリスティックに自動フォールバックする（エラーではない）。
+実行開始したら「生成を開始しました。数分かかります…」とユーザーに伝える。
 
-### 4. 結果報告
+## Step 4: 完了後に結果を報告する
 
-完了後、以下を読んでユーザーに報告する:
+実行が完了したら以下を読んで結果をまとめて報告する:
 
-- `output/reports/score_report.md` — 総合点・評価AI別スコア・ループ推移
-- `output/final/` — プラットフォーム別の最終動画パス
-- `output/reports/post_text.md` / `hashtags.md` — 投稿文とハッシュタグ
+```bash
+cat /workspace/viral-travel-video-ai-studio/output/reports/score_report.md
+```
 
-報告に含めること: **最終スコア（目標達成したか）**、ループごとのスコア推移、最終動画のファイルパス、投稿文の要約。
+```bash
+ls /workspace/viral-travel-video-ai-studio/output/final/
+```
 
-### 5. トラブルシューティング
+```bash
+cat /workspace/viral-travel-video-ai-studio/output/reports/post_text.md
+```
 
-| 症状 | 対処 |
-|------|------|
-| `FFmpegError` / ffmpeg not found | 手順3の `VTV_FFMPEG`/`VTV_FFPROBE` を確認 |
-| スコアがループで下がる | `python tests/test_improvement_loop.py` で回帰確認（→ /viral-review） |
-| 出力が壊れている・utimeエラー | WSLマウント問題。export_manager は copyfile 対応済み。再発したら `logs/run_*.log` を確認 |
+報告に含める内容:
+- 最終スコア（何点か・目標達成したか）
+- 生成された動画ファイルのパス
+- 投稿文（post_text.md の内容）
 
-実行のたびに `agent/agent.skill.md`・`agent/memory.json`・`knowledge/` が自動更新され、次回の生成品質に反映される。
+## エラー時
+
+ログを確認して原因をユーザーに伝える:
+
+```bash
+ls -t /workspace/viral-travel-video-ai-studio/logs/run_*.log | head -1 | xargs tail -30
+```
