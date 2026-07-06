@@ -62,8 +62,17 @@ python src/main.py --theme "沖縄の家族旅行" --duration 30 \
 - `agent/` — 自己成長データ (実行のたびに自動更新される)
 - `knowledge/` — 編集ノウハウの知識ベース (有効だった改善が自動追記される)
 
+## テスト
+
+FFmpeg・素材なしで改善ループの回帰テストを実行できる:
+
+```bash
+python tests/test_improvement_loop.py
+```
+
 ## 既知の制約
 
 - OpenCV 5.x では顔検出 (CascadeClassifier) が使えないため自動的に無効化される
   (face_ratio=0 として動作継続。顔優先度の指定は効かなくなる)
 - ビート同期は `input_music/` にBGMがある場合のみ動作する
+- 素材が少なく目標尺に届かない場合、同一シーンを別区間で最大3回まで再利用して尺を埋める

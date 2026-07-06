@@ -121,8 +121,10 @@ def main() -> int:
             applied = improver.apply(plan, result["actions"], loop)
             result["applied_actions"] = applied
             history.append(result)
+            # 効果がなかったアクションは以降のループで再提案しない
             for a in applied:
-                tried.add((a["action"], loop))
+                if not a["changed"]:
+                    tried.add(a["action"])
             if not any(a["changed"] for a in applied):
                 log.info("適用可能な改善が尽きたためループ終了")
                 break

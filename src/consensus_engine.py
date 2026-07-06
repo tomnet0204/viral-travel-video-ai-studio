@@ -41,8 +41,8 @@ def consensus(evaluations: list, cfg, loop_index: int, tried_actions: set) -> di
     actions = []
     for e in weak:
         for act in e["suggestions"]:
-            key = (act, loop_index)
-            if act not in [a["action"] for a in actions] and key not in tried_actions:
+            # tried_actions には過去に changed=False だったアクションが入る
+            if act not in [a["action"] for a in actions] and act not in tried_actions:
                 actions.append({"action": act, "expert": e["name"],
                                 "score": e["score"], "issues": e["issues"]})
                 break

@@ -59,7 +59,8 @@ class Improver:
         for c in plan.clips:
             new_dur = max(0.9, c.duration * 0.85)
             c.end = round(c.start + new_dur, 2)
-        fit_to_duration(plan, self.bank, self.cfg)
+        # rescale=True だと短縮が引き伸ばしで打ち消されるため fill のみ行う
+        fit_to_duration(plan, self.bank, self.cfg, rescale=False)
         return True, "全カットを15%短縮し、不足分を新シーンで補填"
 
     def remove_duplicates(self, plan) -> tuple:
@@ -74,7 +75,7 @@ class Improver:
                 removed += 1
             else:
                 i += 1
-        fit_to_duration(plan, self.bank, self.cfg)
+        fit_to_duration(plan, self.bank, self.cfg, rescale=False)
         return removed > 0, f"連続する類似シーンを{removed}本削除"
 
     def remove_weak_scenes(self, plan) -> tuple:
@@ -86,7 +87,7 @@ class Improver:
         q = (self.scenes[weakest.scene_id].metrics.quality
              if weakest.scene_id in self.scenes else 0)
         plan.clips.remove(weakest)
-        fit_to_duration(plan, self.bank, self.cfg)
+        fit_to_duration(plan, self.bank, self.cfg, rescale=False)
         return True, f"最低品質シーン {weakest.scene_id} (quality={q:.0f}) を除去"
 
     def boost_color(self, plan) -> tuple:
@@ -136,9 +137,11 @@ class Improver:
         return True, f"BGMを変更: {new_music.path.rsplit(chr(92), 1)[-1]}"
 
     def tighten_beat_sync(self, plan) -> tuple:
+        if not plan.music.path:
+            return False, "BGMがないためスキップ"
         self.sync_tolerance = min(0.6, self.sync_tolerance + 0.1)
         ratio = snap_cuts_to_beats(plan, self.scenes, self.sync_tolerance)
-        fit_to_duration(plan, self.bank, self.cfg)
+        fit_to_duration(plan, self.bank, self.cfg, rescale=False)
         return True, f"ビート同期を強化 (同期率 {ratio:.0%})"
 
     def add_cta(self, plan) -> tuple:
