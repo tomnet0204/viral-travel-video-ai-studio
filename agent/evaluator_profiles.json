@@ -4,32 +4,62 @@
     "history": []
   },
   "retention": {
-    "multiplier": 1.0,
-    "history": []
+    "multiplier": 1.05,
+    "history": [
+      {
+        "date": "2026-07-06",
+        "avg_delta": 5.69,
+        "multiplier": 1.05
+      }
+    ]
   },
   "visual": {
-    "multiplier": 1.0,
-    "history": []
+    "multiplier": 1.05,
+    "history": [
+      {
+        "date": "2026-07-06",
+        "avg_delta": 1.67,
+        "multiplier": 1.05
+      }
+    ]
   },
   "travel": {
-    "multiplier": 1.0,
-    "history": []
+    "multiplier": 1.05,
+    "history": [
+      {
+        "date": "2026-07-06",
+        "avg_delta": 5.69,
+        "multiplier": 1.05
+      }
+    ]
   },
   "story": {
     "multiplier": 1.0,
     "history": []
   },
   "platform": {
-    "multiplier": 1.0,
-    "history": []
+    "multiplier": 1.05,
+    "history": [
+      {
+        "date": "2026-07-06",
+        "avg_delta": 9.7,
+        "multiplier": 1.05
+      }
+    ]
   },
   "subtitle": {
     "multiplier": 1.0,
     "history": []
   },
   "sound": {
-    "multiplier": 1.0,
-    "history": []
+    "multiplier": 1.05,
+    "history": [
+      {
+        "date": "2026-07-06",
+        "avg_delta": 5.69,
+        "multiplier": 1.05
+      }
+    ]
   },
   "marketing": {
     "multiplier": 1.0,

@@ -1,3 +1,23 @@
 {
-  "runs": []
+  "runs": [
+    {
+      "date": "2026-07-06T00:46:20",
+      "theme": "改善ループ検証",
+      "duration": 12,
+      "platforms": [
+        "tiktok"
+      ],
+      "final_score": 86.12,
+      "grade": "Needs Improvement",
+      "loops": 3,
+      "hook": "ここ、保存しておいて",
+      "effective_actions": [
+        "shorten_cuts",
+        "reorder_scenery_first",
+        "tighten_beat_sync",
+        "platform_fit",
+        "remove_weak_scenes"
+      ]
+    }
+  ]
 }

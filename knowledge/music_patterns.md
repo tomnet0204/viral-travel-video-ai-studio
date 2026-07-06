@@ -8,3 +8,4 @@
 ## Learned
 
 (自動追記)
+- 2026-07-06: tighten_beat_sync が総合+11.4点 (theme=改善ループ検証, 12s)

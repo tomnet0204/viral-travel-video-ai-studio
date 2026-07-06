@@ -16,6 +16,15 @@
 
 (実行のたびにここへ自動追記される)
 
+### Learned Rule (2026-07-06)
+- Theme: 改善ループ検証 / Duration: 12s / Final: 86.12点 (Needs Improvement)
+- 「shorten_cuts」は有効だった (+11.4点)。次回も優先する
+- 「reorder_scenery_first」は有効だった (+11.4点)。次回も優先する
+- 「tighten_beat_sync」は有効だった (+11.4点)。次回も優先する
+- 「platform_fit」は有効だった (+9.7点)。次回も優先する
+- 「remove_weak_scenes」は有効だった (+1.7点)。次回も優先する
+- 高得点Hook: 「ここ、保存しておいて」
+
 ## Evaluator Insights
 
 (評価AIの有効性に関する学習がここへ自動追記される)

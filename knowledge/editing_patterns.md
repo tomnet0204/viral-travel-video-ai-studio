@@ -8,3 +8,4 @@
 ## Learned
 
 (自動追記)
+- 2026-07-06: remove_weak_scenes が総合+1.7点 (theme=改善ループ検証, 12s)

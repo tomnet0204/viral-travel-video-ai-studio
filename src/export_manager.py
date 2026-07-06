@@ -15,7 +15,8 @@ def export_final(best_video: Path, intent: dict, cfg, ff) -> dict:
     outputs = {}
 
     final_main = cfg.final / "final_video.mp4"
-    shutil.copy2(best_video, final_main)
+    # copy2はWSL/ネットワークマウントでタイムスタンプ設定に失敗するためcopyfileを使う
+    shutil.copyfile(best_video, final_main)
     outputs["main"] = final_main
 
     for platform in intent["platforms"]:
