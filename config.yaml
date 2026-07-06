@@ -28,6 +28,13 @@ audio:
   sample_rate: 22050
   music_gain_db: -2.0
 
+music_api:
+  # Jamendo API (https://devportal.jamendo.com/ で無料取得)
+  # JAMENDO_CLIENT_ID 環境変数でも上書き可能
+  jamendo_client_id: ""
+  cache_dir: "input_music/cache"   # ダウンロード済みBGMのキャッシュ先
+  max_results: 5                   # API検索で取得する候補数
+
 subtitle:
   font_name: Meiryo
   hook_size: 110

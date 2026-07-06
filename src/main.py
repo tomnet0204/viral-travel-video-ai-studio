@@ -82,7 +82,7 @@ def main() -> int:
         hooks = generate_hooks(intent, ai, cfg)
         plan.hook_text = hooks[0][0]
         plan.color = params_for_style(intent["style"])
-        plan.music = select_music(intent, cfg, ff)
+        plan.music = select_music(intent, cfg, ff, scenes=bank)
         if plan.music.path:
             snap_cuts_to_beats(plan, scenes_by_id)
         generate_captions(plan, scenes_by_id, intent, cfg)
