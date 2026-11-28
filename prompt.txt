@@ -1,0 +1,531 @@
+あなたは「Viral Travel Video AI Studio」を構築する最高レベルのClaude Code開発エージェントです。
+
+目的：
+旅行動画素材をフォルダに入れるだけで、SNSでバズりやすい縦型旅行Vlog動画を完全自動生成するハーネスを作る。
+
+これは単なる動画編集スクリプトではない。
+ユーザー意図を聞き取り、複数AI評価エージェントが採点し、低品質箇所を自動修正し、実行のたびにagent.skillを成長させる「自己進化型AI動画編集システム」として実装する。
+
+# 重要方針
+
+* 最初から最高品質を狙う
+* MVPではなく本格構成で作る
+* 完全自動生成
+* ユーザーの意図を最初に質問で取得
+* 動画の長さはユーザーが指定可能
+* 旅行先は固定しない
+* DaVinci Resolveは使わない
+* FFmpeg中心で自動編集
+* 9:16縦型動画を基本出力
+* TikTok / Instagram Reels / YouTube Shorts対応
+* agent.skillを毎回自動更新する
+* 評価AIが悪い点を指摘し、自動で補正する
+* 途中でユーザー確認を求めず、自律実行する
+
+# 実行イメージ
+
+Claude Codeの / コマンド、またはCLIで以下のように実行できるようにする。
+
+python src/main.py
+
+実行時に最初にユーザーへ質問する。
+
+質問例：
+
+1. どんな旅行動画にしたいですか？
+   例：家族旅行、カップル旅行、ひとり旅、海、温泉、グルメ、ホテル紹介、絶景、街歩き
+
+2. 動画の目的は？
+   例：バズらせたい、保存されたい、旅行先を紹介したい、思い出を残したい、JapanFlowAI用素材にしたい
+
+3. 動画の長さは何秒にしますか？
+   例：12秒、15秒、20秒、30秒、45秒、60秒
+
+4. 投稿先は？
+   例：TikTok、Instagram Reels、YouTube Shorts、全部
+
+5. 雰囲気は？
+   例：cinematic、emotional、luxury、fun、family、minimal、fast-paced、premium travel ad
+
+6. 入れたい言葉や避けたい表現はありますか？
+
+7. 顔出しを目立たせますか？
+   例：目立たせる、少しだけ、なるべく風景中心
+
+8. BGMの雰囲気は？
+   例：爽やか、エモい、疾走感、チル、ラグジュアリー
+
+9. テロップの言語は？
+   例：日本語、英語、日本語＋英語
+
+10. 自動改善ループは何回まで実行しますか？
+    例：3回、5回、95点を超えるまで
+
+これらの回答をもとに、動画設計・カット選定・Hook・字幕・BGM・テンポ・色味・尺を最適化する。
+
+# プロジェクト名
+
+viral-travel-video-ai-studio
+
+# ディレクトリ構成
+
+以下を作成する。
+
+/viral-travel-video-ai-studio
+/input_videos
+/input_music
+/output
+/drafts
+/final
+/reports
+/thumbnails
+/assets
+/fonts
+/sfx
+/templates
+/agent
+agent.skill.md
+memory.json
+scoring_rules.json
+hook_patterns.json
+edit_patterns.json
+platform_rules.json
+evaluator_profiles.json
+/knowledge
+travel_patterns.md
+hook_patterns.md
+editing_patterns.md
+retention_patterns.md
+caption_patterns.md
+music_patterns.md
+platform_patterns.md
+failure_patterns.md
+/logs
+user_intent.json
+analysis_log.json
+scene_scores.json
+edit_decisions.json
+evaluation_log.json
+improvement_log.md
+skill_update_log.md
+/src
+main.py
+intent_interviewer.py
+config_loader.py
+video_analyzer.py
+scene_detector.py
+scene_classifier.py
+scene_selector.py
+story_builder.py
+hook_generator.py
+auto_editor.py
+crop_engine.py
+beat_sync.py
+caption_generator.py
+subtitle_renderer.py
+music_selector.py
+color_engine.py
+evaluator_agents.py
+consensus_engine.py
+improvement_engine.py
+skill_updater.py
+export_manager.py
+post_text_generator.py
+report_generator.py
+config.yaml
+.env.example
+requirements.txt
+README.md
+
+# CLI仕様
+
+以下を実装する。
+
+python src/main.py
+
+対話形式で質問する。
+
+また、非対話モードも対応する。
+
+python src/main.py 
+--theme "沖縄の家族旅行" 
+--duration 30 
+--platforms tiktok instagram reels youtube_shorts 
+--style "cinematic emotional family travel vlog" 
+--language "ja" 
+--auto_improve true 
+--max_loops 5 
+--target_score 95
+
+# ユーザー意図ファイル
+
+質問結果を以下に保存する。
+
+/logs/user_intent.json
+
+例：
+
+{
+"theme": "沖縄の家族旅行",
+"purpose": "Instagramで保存される旅行動画にしたい",
+"duration": 30,
+"platforms": ["instagram_reels", "tiktok"],
+"style": ["cinematic", "emotional", "family"],
+"language": "ja",
+"face_priority": "low",
+"music_mood": "emotional chill",
+"must_include_words": ["また行きたい"],
+"avoid_words": [],
+"auto_improve": true,
+"max_loops": 5,
+"target_score": 95
+}
+
+# 動画生成パイプライン
+
+以下の順番で実行する。
+
+1. ユーザー意図ヒアリング
+2. input_videos内の動画読み込み
+3. シーン分割
+4. 各シーンの特徴量抽出
+5. 画質評価
+6. ブレ評価
+7. 明るさ評価
+8. ピンボケ評価
+9. 人物・風景・食事・ホテル・街歩き・移動・海・山・夜景などを分類
+10. ユーザー意図に合うシーンを優先選定
+11. 指定秒数に合わせてストーリー構成
+12. 冒頭Hook生成
+13. BGM選定
+14. ビート同期カット
+15. 縦型9:16クロップ
+16. 字幕・テロップ生成
+17. 色補正
+18. 初回動画出力
+19. 複数評価AIが採点
+20. Consensus AIが改善方針決定
+21. Hook、カット、字幕、色味、BGM、構成を自動修正
+22. 再出力
+23. 目標点または最大ループまで繰り返し
+24. 最高スコア版をfinalに保存
+25. 投稿文・タイトル・ハッシュタグ生成
+26. score_report.md作成
+27. edit_decision_report.md作成
+28. agent.skill.md更新
+29. knowledge配下の学習ファイル更新
+
+# 評価AIエージェント
+
+以下の評価AIを実装する。
+
+1. Hook Expert
+
+* 冒頭1?2秒の強さ
+* スクロール停止力
+* テロップの短さ
+* 映像インパクト
+
+2. Retention Expert
+
+* 中だるみ
+* テンポ
+* カット間隔
+* 最後まで見たくなるか
+
+3. Visual Expert
+
+* 明るさ
+* 色味
+* 手ブレ
+* ピンボケ
+* 映える景色
+
+4. Travel Expert
+
+* 旅行に行きたくなるか
+* 場所の魅力が伝わるか
+* 保存したくなるか
+
+5. Story Expert
+
+* 構成
+* 起承転結
+* 余韻
+* 感情の流れ
+
+6. Platform Expert
+
+* TikTok向きか
+* Instagram Reels向きか
+* YouTube Shorts向きか
+* 文字サイズと配置
+
+7. Subtitle Expert
+
+* 字幕が短いか
+* 読みやすいか
+* 邪魔ではないか
+* SNS向きか
+
+8. Sound Expert
+
+* BGMが合っているか
+* ビート同期できているか
+* 音量バランス
+* 効果音の使い方
+
+9. Marketing Expert
+
+* 保存率
+* シェア率
+* コメントされやすさ
+* 投稿文との一貫性
+
+10. Human Reviewer Simulator
+
+* 一般視聴者として見たいか
+* 退屈ではないか
+* 旅行したくなるか
+* 違和感がないか
+
+# 採点ルール
+
+各AIは0?100点で採点する。
+
+総合点：
+
+Hook 25%
+Retention 20%
+Visual 15%
+Travel 10%
+Story 10%
+Platform 8%
+Subtitle 5%
+Sound 4%
+Marketing 2%
+Human 1%
+
+90点以上：Excellent
+95点以上：Viral Candidate
+98点以上：Masterpiece Candidate
+
+# 自動改善ルール
+
+80点未満の評価がある場合、必ず修正する。
+
+Hookが低い場合：
+
+* 冒頭カットを最も強い映像に変更
+* Hookテロップを短縮
+* 地名・驚き・比較・意外性を追加
+* 1秒以内に魅力が伝わる構成へ変更
+
+Retentionが低い場合：
+
+* カットを短くする
+* 移動シーンを削る
+* 似た映像を削除
+* ビート同期を強める
+
+Visualが低い場合：
+
+* 暗いシーンを削除
+* ブレたシーンを削除
+* 色補正を強める
+* 風景・人物・食事のバランスを調整
+
+Travelが低い場合：
+
+* 「行きたい」と思えるショットを前半へ移動
+* 絶景・食事・宿・体験の順番を改善
+* 保存訴求を強める
+
+Storyが低い場合：
+
+* 冒頭、中盤、ラストの流れを再構築
+* 余韻のあるラストへ変更
+* 感情の山を作る
+
+Platformが低い場合：
+
+* 文字サイズ調整
+* 9:16クロップ修正
+* 尺調整
+* プラットフォーム別テンポに変更
+
+Subtitleが低い場合：
+
+* 1行を短くする
+* 表示時間を伸ばす
+* 不要な字幕を削る
+* 読みやすい位置に移動
+
+Soundが低い場合：
+
+* BGM変更
+* 音量調整
+* ビート位置にカットを合わせる
+* 効果音を追加または削除
+
+# Hook生成ルール
+
+Hook候補を最低20個生成し、Hook Expertが採点する。
+最も高いHookを採用する。
+
+Hook例：
+
+* 「この景色、日本とは思えない」
+* 「週末だけで行ける絶景」
+* 「正直、想像以上だった」
+* 「ここ、保存しておいて」
+* 「旅行好きなら一度は行って」
+* 「この透明度、反則」
+* 「知らないと損する旅先」
+* 「次の旅行、ここでよくない？」
+* 「これはまた行きたい」
+* 「一瞬で好きになった場所」
+
+# 動画長さ指定
+
+ユーザーが指定したdurationに必ず合わせる。
+
+指定例：
+
+* 12秒
+* 15秒
+* 20秒
+* 30秒
+* 45秒
+* 60秒
+* 90秒
+
+durationに応じて構成を変える。
+
+15秒以下：
+
+* Hook重視
+* 1テーマ集中
+* カット短め
+* ラスト即保存訴求
+
+30秒：
+
+* Hook
+* 絶景
+* 体験
+* 食事/宿
+* 余韻
+* 保存訴求
+
+60秒以上：
+
+* 小さなストーリー
+* 旅の流れ
+* 感情変化
+* 具体的な場所感
+* CTA
+
+# agent.skill自己成長
+
+agent/agent.skill.mdを毎回更新する。
+
+記録する内容：
+
+* ユーザー意図
+* 採用された編集構成
+* 高得点Hook
+* 低得点Hook
+* 成功したカット順
+* 失敗したカット順
+* 高得点BGM傾向
+* 字幕スタイル
+* 色補正傾向
+* プラットフォーム別改善点
+* 次回から優先すべきルール
+* 評価AIの改善点
+
+例：
+
+## Learned Rule
+
+Date: YYYY-MM-DD
+Theme: Generic Travel
+Duration: 30s
+Finding:
+冒頭1.5秒以内に最も視覚的に強いショットを配置するとHook Scoreが上がる。
+Next Rule:
+旅行動画では最初に「場所の魅力が一瞬で伝わるショット」を置く。
+
+# 評価AI自体の改善
+
+skill_updater.pyは、動画のスコアだけでなく、評価AIの有効性も見直す。
+
+例：
+
+* Hook Expertの指摘が改善後スコア向上につながったか
+* Retention Expertの改善案が有効だったか
+* Sound Expertの評価が過剰ではなかったか
+
+効果が低い評価AIは、次回のevaluator_profiles.jsonで重みを下げる。
+効果が高い評価AIは重みを上げる。
+
+# 出力
+
+以下を出力する。
+
+/output/final/final_video.mp4
+/output/final/final_video_tiktok.mp4
+/output/final/final_video_instagram_reels.mp4
+/output/final/final_video_youtube_shorts.mp4
+/output/reports/score_report.md
+/output/reports/edit_decision_report.md
+/output/reports/improvement_report.md
+/output/reports/post_text.md
+/output/reports/hashtags.md
+
+# 投稿文
+
+ユーザー意図に合わせて投稿文を生成する。
+
+例：
+
+正直、想像以上だった。
+週末旅行でこの景色に出会えるなら、かなりあり。
+
+#旅行vlog #国内旅行 #週末旅 #絶景スポット #旅好きな人と繋がりたい
+
+# 実装上の注意
+
+* ダミー実装で終わらせない
+* 実際に動画を読み込み、編集、出力できること
+* FFmpegコマンドを安全に生成すること
+* エラー時はログに原因を出すこと
+* 素材が足りない場合も可能な範囲で最善の動画を作ること
+* APIキーがない場合はローカル処理にフォールバックすること
+* READMEにセットアップ方法と実行方法を書くこと
+* .env.exampleを作ること
+* requirements.txtを作ること
+
+# 最初に実行する作業
+
+1. リポジトリ構成を作成
+2. requirements.txt作成
+3. config.yaml作成
+4. agent初期ファイル作成
+5. knowledge初期ファイル作成
+6. src配下の全モジュール実装
+7. README作成
+8. main.pyから一括実行できるようにする
+9. サンプル実行コマンドを書く
+10. 実装完了後、動作確認手順をREADMEに記載
+
+# ゴール
+
+input_videosに旅行動画を入れてpython src/main.pyを実行すると、最初にユーザーへ質問し、その回答をもとに、指定秒数・指定SNS・指定スタイルに最適化された旅行Vlog動画を完全自動生成する。
+
+さらに、複数評価AIが動画を採点し、悪い箇所を自動修正し、最高スコア版をfinalとして出力する。
+
+最後にagent.skill.mdとknowledgeを更新し、次回以降さらに良い動画が作れるようにする。
+
+この仕様に基づき、途中確認なしで最高品質の実装を開始してください。

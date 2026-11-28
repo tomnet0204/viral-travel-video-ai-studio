@@ -1,8 +1,8 @@
 project_name: viral-travel-video-ai-studio
 
 # FFmpeg / ffprobe の実行ファイル。PATHに無い場合はフルパスを指定する
-ffmpeg: ffmpeg
-ffprobe: ffprobe
+ffmpeg: /home/dev/.local/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+ffprobe: /home/dev/.local/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
 
 ai:
   # ANTHROPIC_API_KEY があればAI評価・分類を使用。無ければローカルヒューリスティックに自動フォールバック

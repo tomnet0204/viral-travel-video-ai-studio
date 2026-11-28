@@ -18,6 +18,45 @@
         "platform_fit",
         "remove_weak_scenes"
       ]
+    },
+    {
+      "date": "2026-08-16T08:41:38",
+      "theme": "姫路城 Himeji Castle Japan travel",
+      "duration": 30,
+      "platforms": [
+        "tiktok"
+      ],
+      "final_score": 57.14,
+      "grade": "Needs Improvement",
+      "loops": 1,
+      "hook": "姫路城の本気を見た",
+      "effective_actions": []
+    },
+    {
+      "date": "2026-08-16T08:53:44",
+      "theme": "姫路城 Himeji Castle Japan travel",
+      "duration": 30,
+      "platforms": [
+        "tiktok"
+      ],
+      "final_score": 58.52,
+      "grade": "Needs Improvement",
+      "loops": 1,
+      "hook": "姫路城の本気を見た",
+      "effective_actions": []
+    },
+    {
+      "date": "2026-08-16T09:11:52",
+      "theme": "姫路城 Himeji Castle Japan travel",
+      "duration": 30,
+      "platforms": [
+        "tiktok"
+      ],
+      "final_score": 67.87,
+      "grade": "Needs Improvement",
+      "loops": 1,
+      "hook": "姫路城の本気を見た",
+      "effective_actions": []
     }
   ]
 }

@@ -25,6 +25,18 @@
 - 「remove_weak_scenes」は有効だった (+1.7点)。次回も優先する
 - 高得点Hook: 「ここ、保存しておいて」
 
+### Learned Rule (2026-08-16)
+- Theme: 姫路城 Himeji Castle Japan travel / Duration: 30s / Final: 57.14点 (Needs Improvement)
+- 高得点Hook: 「姫路城の本気を見た」
+
+### Learned Rule (2026-08-16)
+- Theme: 姫路城 Himeji Castle Japan travel / Duration: 30s / Final: 58.52点 (Needs Improvement)
+- 高得点Hook: 「姫路城の本気を見た」
+
+### Learned Rule (2026-08-16)
+- Theme: 姫路城 Himeji Castle Japan travel / Duration: 30s / Final: 67.87点 (Needs Improvement)
+- 高得点Hook: 「姫路城の本気を見た」
+
 ## Evaluator Insights
 
 (評価AIの有効性に関する学習がここへ自動追記される)
